@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Edit Product</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="form-card">
+
+        <h1>Edit Product</h1>
+
+        <% if (error) { %>
+            <p class="error"><%= error %></p>
+        <% } %>
+
+        <form action="/products/update/<%= product._id %>"
+              method="POST">
+
+            <label>Product Name:</label>
+            <input type="text" name="name"
+                   value="<%= product.name %>" required>
+
+            <label>Price:</label>
+            <input type="number" name="price"
+                   min="0" step="0.01"
+                   value="<%= product.price %>" required>
+
+            <label>Quantity:</label>
+            <input type="number" name="quantity"
+                   min="0" step="1"
+                   value="<%= product.quantity %>" required>
+
+            <label>Description:</label>
+            <textarea name="description"><%= product.description %></textarea>
+
+            <button class="btn edit-btn" type="submit">
+                Update Product
+            </button>
+
+        </form>
+
+        <a href="/" class="back-link">Cancel</a>
+
+    </div>
+
+</body>
+</html>

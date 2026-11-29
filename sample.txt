@@ -1,0 +1,2 @@
+This is a sample text file created using sysnchronous file operations
+file data appended successfully

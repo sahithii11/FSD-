@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Product Management</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+    <div class="container">
+
+        <header class="page-header">
+            <h1>Product Management</h1>
+            <a class="btn add-btn" href="/products/add">
+                + Add Product
+            </a>
+        </header>
+
+        <% if (products.length === 0) { %>
+            <p class="empty">No products available. Add a product!</p>
+        <% } %>
+
+        <div class="products-grid">
+
+            <% products.forEach(product => { %>
+
+                <div class="product-card">
+
+                    <h2><%= product.name %></h2>
+
+                    <p>
+                        <strong>ID:</strong>
+                        <%= product._id %>
+                    </p>
+
+                    <p>
+                        <strong>Price:</strong>
+                        ₹<%= product.price.toFixed(2) %>
+                    </p>
+
+                    <p>
+                        <strong>Quantity:</strong>
+                        <%= product.quantity %>
+                    </p>
+
+                    <p>
+                        <strong>Description:</strong>
+                        <%= product.description %>
+                    </p>
+
+                    <p>
+                        <strong>Total Value:</strong>
+                        ₹<%= (product.price * product.quantity).toFixed(2) %>
+                    </p>
+
+                    <div class="actions">
+
+                        <a class="btn edit-btn"
+                           href="/products/edit/<%= product._id %>">
+                            Edit
+                        </a>
+
+                        <form
+                            action="/products/delete/<%= product._id %>"
+                            method="POST"
+                            onsubmit="return confirm('Delete this product?')">
+
+                            <button class="btn delete-btn" type="submit">
+                                Delete
+                            </button>
+
+                        </form>
+
+                    </div>
+
+                </div>
+
+            <% }) %>
+
+        </div>
+    </div>
+
+</body>
+</html>

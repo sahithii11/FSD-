@@ -1,0 +1,10 @@
+import fs from 'fs';
+const data = "This is a sample text file created using sysnchronous file operations";
+fs.writeFileSync('sample.txt',data,'utf8');
+console.log('File Created successfully using synchronous file operations.');
+const readData = fs.readFileSync('sample.txt','utf8');
+console.log('file read successfully using synchronous file operations.');
+console.log(readData);
+const appendData = "\nfile data appended successfully";
+fs.appendFileSync('sample.txt',appendData,'utf8');
+console.log('file data appended successfully');
