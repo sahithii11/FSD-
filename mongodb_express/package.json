@@ -2,8 +2,9 @@
   "name": "mongodb_express",
   "version": "1.0.0",
   "description": "",
-  "main": "index.js",
+  "main": "books.js",
   "scripts": {
+    "start": "node books.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],

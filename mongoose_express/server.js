@@ -17,17 +17,21 @@ app.use(express.json());
 
 
 // Establishing connection with MongoDB
-mongoose.connect(MONGO_URI)
-  .then(() => {
+if (MONGO_URI) {
+  mongoose.connect(MONGO_URI)
+    .then(() => {
 
-    console.log("Connected to MongoDB");
+      console.log("Connected to MongoDB");
 
-  })
-  .catch((err) => {
+    })
+    .catch((err) => {
 
-    console.log("problem while connecting to MongoDB", err);
+      console.log("problem while connecting to MongoDB", err);
 
-  });
+    });
+} else {
+  console.warn("MONGO_URI is not set; skipping MongoDB connection");
+}
 
 
 // Movie Schema

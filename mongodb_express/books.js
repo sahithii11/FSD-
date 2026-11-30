@@ -5,7 +5,7 @@ import { MongoClient } from "mongodb";
 const app = express();
 app.use(express.json());
 
-const Mongo_URL = "mongodb://localhost:27017";
+const Mongo_URL = process.env.MONGO_URI || "mongodb://localhost:27017";
 const dbName = "books";
 
 let db;
@@ -168,8 +168,9 @@ app.delete("/api/v1/books/:id", async (req, res) => {
 async function startServer() {
     await connectDB();
 
-    app.listen(8000, () => {
-        console.log("Server running at http://localhost:8000");
+    const PORT = process.env.PORT || 8000;
+    app.listen(PORT, () => {
+        console.log(`Server running at http://localhost:${PORT}`);
     });
 }
 
